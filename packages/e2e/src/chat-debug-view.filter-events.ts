@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-message-parsing-worker.filter-events'
+export const name = 'chat-debug-view.filter-events'
 
+// The worker test fixture does not register the chat debug view opened by this scenario.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, Locator }) => {

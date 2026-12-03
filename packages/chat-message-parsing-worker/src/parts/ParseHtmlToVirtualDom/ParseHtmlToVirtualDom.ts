@@ -131,7 +131,7 @@ const readAttributeName = (value: string, start: number): { readonly name: strin
   let index = start
   while (index < value.length) {
     const current = value[index]
-    if (isWhitespace(current) || current === '=' || current === '/' || current === '>') {
+    if (current === '=' || current === '/' || current === '>' || isWhitespace(current)) {
       break
     }
     index++
@@ -158,7 +158,7 @@ const readUnquotedAttributeValue = (value: string, start: number): { readonly va
   let index = start
   while (index < value.length) {
     const current = value[index]
-    if (isWhitespace(current) || current === '"' || current === "'" || current === '=' || current === '<' || current === '>' || current === '`') {
+    if (current === '"' || current === "'" || current === '=' || current === '<' || current === '>' || current === '`' || isWhitespace(current)) {
       break
     }
     index++

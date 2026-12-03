@@ -220,16 +220,17 @@ const tokenize = (code: string, rules: readonly TokenRule[]): readonly CodeToken
         break
       }
     }
-    if (!matched) {
-      const last = tokens.at(-1)
-      if (last && last.className === '') {
-        tokens.pop()
-        tokens.push({ className: '', text: last.text + code[pos] })
-      } else {
-        tokens.push({ className: '', text: code[pos] })
-      }
-      pos++
+    if (matched) {
+      continue
     }
+    const last = tokens.at(-1)
+    if (last && last.className === '') {
+      tokens.pop()
+      tokens.push({ className: '', text: last.text + code[pos] })
+    } else {
+      tokens.push({ className: '', text: code[pos] })
+    }
+    pos++
   }
 
   return tokens
