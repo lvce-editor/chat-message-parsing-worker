@@ -32,10 +32,7 @@ const isTableSeparatorCell = (value: string): boolean => {
 }
 
 const isTableSeparatorToken = (token: BlockToken | undefined, expectedColumns: number): boolean => {
-  if (!token || token.type !== 'table-row-line') {
-    return false
-  }
-  if (token.cells.length !== expectedColumns) {
+  if (!token || token.type !== 'table-row-line' || token.cells.length !== expectedColumns) {
     return false
   }
   return token.cells.every(isTableSeparatorCell)

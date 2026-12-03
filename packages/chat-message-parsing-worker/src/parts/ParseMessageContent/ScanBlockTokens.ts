@@ -102,10 +102,7 @@ const normalizeInlineTables = (value: string): string => {
   return value
     .split(lineBreakRegex)
     .map((line) => {
-      if (!line.includes('|')) {
-        return line
-      }
-      if (!tableDelimiterRegex.test(line)) {
+      if (!line.includes('|') || !tableDelimiterRegex.test(line)) {
         return line
       }
       return line.replaceAll(inlineTableCellRegex, '|\n|')
@@ -119,10 +116,7 @@ const parseHeadingLine = (line: string): ParsedHeadingLine | undefined => {
   while (index < trimmedStart.length && trimmedStart[index] === '#') {
     index++
   }
-  if (index === 0 || index > 6) {
-    return undefined
-  }
-  if (trimmedStart[index] !== ' ') {
+  if (index === 0 || index > 6 || trimmedStart[index] !== ' ') {
     return undefined
   }
   return {
@@ -245,7 +239,7 @@ const scanCodeBlock = (lines: readonly string[], start: number, trimmed: string)
   const language = trimmed.slice(3).trim()
   const codeLines: string[] = []
   let index = start + 1
-  while (index < lines.length && !lines[index].trim().startsWith('```')) {
+  while (index < lines.length && !lines[index].trimStart().startsWith('```')) {
     codeLines.push(lines[index])
     index++
   }

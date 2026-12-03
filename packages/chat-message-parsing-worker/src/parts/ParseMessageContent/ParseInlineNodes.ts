@@ -87,13 +87,16 @@ const sanitizeLinkUrl = (url: string, linkText?: string): string => {
   if (shouldConvertAbsolutePathToFileUri(trimmedUrl, linkText)) {
     return toFileUri(trimmedUrl)
   }
-  if (!trimmedUrl || trimmedUrl.startsWith('#') || trimmedUrl.startsWith('?') || trimmedUrl.startsWith('/') || trimmedUrl.startsWith('\\')) {
-    return '#'
-  }
-  if (trimmedUrl.includes('://') || trimmedUrl.includes(':')) {
-    return '#'
-  }
-  if (isPathTraversalAttempt(trimmedUrl)) {
+  if (
+    !trimmedUrl ||
+    trimmedUrl.startsWith('#') ||
+    trimmedUrl.startsWith('?') ||
+    trimmedUrl.startsWith('/') ||
+    trimmedUrl.startsWith('\\') ||
+    trimmedUrl.includes('://') ||
+    trimmedUrl.includes(':') ||
+    isPathTraversalAttempt(trimmedUrl)
+  ) {
     return '#'
   }
   const normalizedPath = normalizeRelativePath(trimmedUrl)
