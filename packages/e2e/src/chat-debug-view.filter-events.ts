@@ -5,9 +5,9 @@ export const name = 'chat-debug-view.filter-events'
 // The worker test fixture does not register the chat debug view opened by this scenario.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Locator }) => {
+export const test: Test = async ({ Command, expect, Locator, Main }) => {
   // arrange
-  await Command.execute('Main.openUri', 'chat-message-parsing://e2e-session-filter')
+  await Main.openUri('chat-message-parsing://e2e-session-filter')
   const chatNetwork = Locator('.chatNetwork')
   await expect(chatNetwork).toBeVisible()
 
