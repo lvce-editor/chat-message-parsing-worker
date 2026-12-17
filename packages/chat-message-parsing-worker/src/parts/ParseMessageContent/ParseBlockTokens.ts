@@ -105,11 +105,12 @@ const getListItemAtPath = (items: readonly MessageListItemNode[], path: readonly
   let currentItems = items
   let currentItem: MessageListItemNode | undefined
   for (const index of path) {
-    currentItem = currentItems[index]
-    if (!currentItem) {
+    const item = currentItems[index] as MessageListItemNode | undefined
+    if (!item) {
       return undefined
     }
-    currentItems = currentItem.nestedItems || []
+    currentItem = item
+    currentItems = item.nestedItems || []
   }
   return currentItem
 }
@@ -124,7 +125,7 @@ const appendNestedItemAtPath = (
     return [...items, item]
   }
   const [index, ...rest] = path
-  const current = items[index]
+  const current = items[index] as MessageListItemNode | undefined
   if (!current) {
     return [...items]
   }
@@ -147,7 +148,7 @@ const appendInlineChildrenAtPath = (
     return [...items]
   }
   const [index, ...rest] = path
-  const current = items[index]
+  const current = items[index] as MessageListItemNode | undefined
   if (!current) {
     return [...items]
   }
