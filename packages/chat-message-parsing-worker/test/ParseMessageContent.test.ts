@@ -22,7 +22,7 @@ test('parseMessageContent should convert absolute README links in assistant text
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -72,7 +72,7 @@ test('parseMessageContent should parse mixed paragraph and ordered list blocks',
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -131,7 +131,7 @@ test('parseMessageContent should keep ordered list items together across blank l
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       items: [
         orderedListItem([{ text: 'First item', type: 'text' }], 1),
@@ -146,7 +146,7 @@ test('parseMessageContent should keep ordered list items together across blank l
 test('parseMessageContent should return a text node for empty messages', () => {
   const result = ParseMessageContent.parseMessageContent('')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -168,7 +168,7 @@ test('parseMessageContent should parse markdown links in paragraphs and lists', 
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -217,7 +217,7 @@ test('parseMessageContent should sanitize non-http markdown links', () => {
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -283,7 +283,7 @@ test('parseMessageContent should sanitize non-http markdown links', () => {
 test('parseMessageContent should map relative markdown file links to workspace file uris', () => {
   const result = ParseMessageContent.parseMessageContent('Files: [index.ts](src/index.ts), [app.ts](./src/app.ts), [main.ts](src\\\\main.ts)')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -322,7 +322,7 @@ test('parseMessageContent should map relative markdown file links to workspace f
 test('parseMessageContent should sanitize unsafe relative markdown file links', () => {
   const result = ParseMessageContent.parseMessageContent('Unsafe: [p](../secret.ts), [q](/etc/passwd), [r](mailto:user@example.com)')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -361,7 +361,7 @@ test('parseMessageContent should sanitize unsafe relative markdown file links', 
 test('parseMessageContent should parse markdown links with parentheses in urls', () => {
   const result = ParseMessageContent.parseMessageContent('Reference: [API](https://example.com/query(arg))')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -382,7 +382,7 @@ test('parseMessageContent should parse markdown links with parentheses in urls',
 test('parseMessageContent should parse raw https urls followed by quote and parenthesis', () => {
   const result = ParseMessageContent.parseMessageContent('Service notice: https://www.protezionecivile.gov.it")BE AWARE')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -407,7 +407,7 @@ test('parseMessageContent should parse raw https urls followed by quote and pare
 test('parseMessageContent should not parse markdown link with empty text', () => {
   const result = ParseMessageContent.parseMessageContent('[](https://example.com)')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -423,7 +423,7 @@ test('parseMessageContent should not parse markdown link with empty text', () =>
 test('parseMessageContent should not parse raw url inside unclosed markdown link destination', () => {
   const result = ParseMessageContent.parseMessageContent('See [documentation](https://example.com/docs')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -439,7 +439,7 @@ test('parseMessageContent should not parse raw url inside unclosed markdown link
 test('parseMessageContent should parse markdown images', () => {
   const result = ParseMessageContent.parseMessageContent('Preview: ![This is an image](http://invalid-url)')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -462,7 +462,7 @@ test('parseMessageContent should parse markdown bold text in paragraphs', () => 
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -493,7 +493,7 @@ test('parseMessageContent should parse markdown italic text in paragraphs', () =
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -524,7 +524,7 @@ test('parseMessageContent should parse markdown italic text across multiple line
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -547,7 +547,7 @@ test('parseMessageContent should parse markdown strikethrough text in paragraphs
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -578,7 +578,7 @@ test('parseMessageContent should parse markdown bold nested inside italic', () =
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -614,7 +614,7 @@ test('parseMessageContent should parse markdown bold+italic with triple asterisk
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -650,7 +650,7 @@ test('parseMessageContent should parse markdown unordered list blocks', () => {
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -707,7 +707,7 @@ test('parseMessageContent should nest indented unordered items inside ordered li
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       items: [
         {
@@ -774,7 +774,7 @@ test('parseMessageContent should nest indented ordered items inside ordered list
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       items: [
         {
@@ -799,7 +799,7 @@ test('parseMessageContent should parse markdown unordered list blocks with star 
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -850,7 +850,7 @@ test('parseMessageContent should parse unordered list blocks from escaped newlin
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -934,7 +934,7 @@ test('parseMessageContent should parse markdown table blocks', () => {
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -1050,7 +1050,7 @@ test('parseMessageContent should parse single-column markdown table and keep hea
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       headers: [
         {
@@ -1090,7 +1090,7 @@ test('parseMessageContent should parse one-line markdown table rows', () => {
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       headers: [
         {
@@ -1230,7 +1230,7 @@ test('parseMessageContent should parse fenced code blocks', () => {
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -1274,7 +1274,7 @@ test('parseMessageContent should parse markdown heading blocks', () => {
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -1344,7 +1344,7 @@ test('parseMessageContent should parse markdown blockquotes with nested list and
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -1402,7 +1402,7 @@ test('parseMessageContent should parse markdown blockquotes with nested list and
 test('parseMessageContent should parse markdown inline math', () => {
   const result = ParseMessageContent.parseMessageContent('Quadratic roots are $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -1429,7 +1429,7 @@ test('parseMessageContent should parse markdown block math with double dollar de
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       children: [
         {
@@ -1451,7 +1451,7 @@ test('parseMessageContent should not parse math inside fenced code blocks', () =
 
   const result = ParseMessageContent.parseMessageContent(rawMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       codeTokens: [
         { className: 'TokenKeyword', text: 'const' },

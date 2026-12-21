@@ -2,7 +2,7 @@ import { expect, test } from '@jest/globals'
 import { parseInlineNodes } from '../src/parts/ParseMessageContent/ParseInlineNodes.ts'
 
 test('parseInlineNodes should trim trailing punctuation from raw urls', () => {
-  expect(parseInlineNodes('Docs https://example.com/path?q=1).')).toEqual([
+  expect(parseInlineNodes('Docs https://example.com/path?q=1).')).toStrictEqual([
     {
       text: 'Docs ',
       type: 'text',
@@ -20,7 +20,7 @@ test('parseInlineNodes should trim trailing punctuation from raw urls', () => {
 })
 
 test('parseInlineNodes should parse markdown links with nested parentheses', () => {
-  expect(parseInlineNodes('[docs](https://example.com/a(b)c)')).toEqual([
+  expect(parseInlineNodes('[docs](https://example.com/a(b)c)')).toStrictEqual([
     {
       href: 'https://example.com/a(b)c',
       text: 'docs',
@@ -30,7 +30,7 @@ test('parseInlineNodes should parse markdown links with nested parentheses', () 
 })
 
 test('parseInlineNodes should sanitize unsafe relative links and normalize safe ones', () => {
-  expect(parseInlineNodes('[safe](./docs//guide.md) [unsafe](../secret.txt) [colon](mailto:test@example.com)')).toEqual([
+  expect(parseInlineNodes('[safe](./docs//guide.md) [unsafe](../secret.txt) [colon](mailto:test@example.com)')).toStrictEqual([
     {
       href: 'file:///workspace/docs/guide.md',
       text: 'safe',
@@ -62,7 +62,7 @@ test('parseInlineNodes should convert absolute filesystem links to file uris', (
     parseInlineNodes(
       '[README.md](/test/problems-view/README.md) [My Notes](/Users/simon/Projects/My Notes) [README.md](C:\\Users\\Simon\\Documents\\My Notes\\README.md)',
     ),
-  ).toEqual([
+  ).toStrictEqual([
     {
       href: 'file:///test/problems-view/README.md',
       text: 'README.md',
@@ -90,7 +90,7 @@ test('parseInlineNodes should convert absolute filesystem links to file uris', (
 })
 
 test('parseInlineNodes should sanitize non-http images and keep https images', () => {
-  expect(parseInlineNodes('![ok](https://example.com/image.png) ![bad](./image.png)')).toEqual([
+  expect(parseInlineNodes('![ok](https://example.com/image.png) ![bad](./image.png)')).toStrictEqual([
     {
       alt: 'ok',
       src: 'https://example.com/image.png',
@@ -109,7 +109,7 @@ test('parseInlineNodes should sanitize non-http images and keep https images', (
 })
 
 test('parseInlineNodes should parse italic content that contains bold content', () => {
-  expect(parseInlineNodes('*outer **inner** done*')).toEqual([
+  expect(parseInlineNodes('*outer **inner** done*')).toStrictEqual([
     {
       children: [
         {
@@ -136,7 +136,7 @@ test('parseInlineNodes should parse italic content that contains bold content', 
 })
 
 test('parseInlineNodes should reject inline math after alphanumeric text but parse display math', () => {
-  expect(parseInlineNodes('x$1$ and $$ y $$')).toEqual([
+  expect(parseInlineNodes('x$1$ and $$ y $$')).toStrictEqual([
     {
       text: 'x$1$ and ',
       type: 'text',
