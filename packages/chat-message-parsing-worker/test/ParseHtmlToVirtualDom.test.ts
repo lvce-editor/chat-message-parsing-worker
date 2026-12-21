@@ -5,7 +5,7 @@ import * as ParseHtmlToVirtualDom from '../src/parts/ParseHtmlToVirtualDom/Parse
 test('parseHtmlToVirtualDom should parse block and inline nodes', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<div class="card"><p>Hello <strong>World</strong></p></div>')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'card',
@@ -31,7 +31,7 @@ test('parseHtmlToVirtualDom should parse block and inline nodes', () => {
 test('parseHtmlToVirtualDom should sanitize non-http href', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<a href="javascript:alert(1)">Open</a>')
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     href: '#',
     rel: 'noopener noreferrer',
@@ -43,7 +43,7 @@ test('parseHtmlToVirtualDom should sanitize non-http href', () => {
 test('parseHtmlToVirtualDom should sanitize data href', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<a href="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==">Open</a>')
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     href: '#',
     rel: 'noopener noreferrer',
@@ -55,7 +55,7 @@ test('parseHtmlToVirtualDom should sanitize data href', () => {
 test('parseHtmlToVirtualDom should keep img src attribute', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<img src="https://example.com/image.png" alt="Preview" />')
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 0,
     src: 'https://example.com/image.png',
     type: VirtualDomElements.Img,
@@ -70,7 +70,7 @@ test.each([
 ])('parseHtmlToVirtualDom should sanitize %s img src', (_protocol, uri) => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom(`<img src="${uri}" />`)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 0,
     src: '#',
     type: VirtualDomElements.Img,
@@ -89,7 +89,7 @@ test('parseHtmlToVirtualDom should map table elements to virtual dom table types
     '<table><thead><tr><th>H</th></tr></thead><tbody><tr><td>C</td></tr></tbody><tfoot><tr><td>F</td></tr></tfoot></table>',
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       type: VirtualDomElements.Table,
@@ -145,7 +145,7 @@ test('parseHtmlToVirtualDom should map table elements to virtual dom table types
 test('parseHtmlToVirtualDom should map ul to ul type', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<ul><li>Item</li></ul>')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Ul,
@@ -165,7 +165,7 @@ test('parseHtmlToVirtualDom should remove dangerous tags and inline event attrib
     '<head><title>ignored</title></head><!-- comment --><p onclick="alert(1)">Hi</p><script>alert(1)</script><style>p{}</style><meta charset="utf-8"><link rel="stylesheet" href="/x.css">',
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.P,
@@ -181,7 +181,7 @@ test('parseHtmlToVirtualDom should preserve safe element attributes and boolean 
     '<input checked disabled readonly value="1" placeholder="Type here" title="Title" name="field" id="input-id" class="field" style="color:red" />',
   )
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     checked: true,
     childCount: 0,
     className: 'field',
@@ -200,7 +200,7 @@ test('parseHtmlToVirtualDom should preserve safe element attributes and boolean 
 test('parseHtmlToVirtualDom should parse explicit false boolean attributes', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<input checked="false" disabled="false" readonly="false" />')
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     checked: false,
     childCount: 0,
     disabled: false,
@@ -212,7 +212,7 @@ test('parseHtmlToVirtualDom should parse explicit false boolean attributes', () 
 test('parseHtmlToVirtualDom should map unknown inline and block tags and decode entities', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<u title="Fish &amp; Chips">Tom &amp; Jerry</u><custom-box>Block</custom-box>')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       title: 'Fish & Chips',

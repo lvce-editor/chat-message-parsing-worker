@@ -11,41 +11,25 @@ const mapAsync = async <T, U>(items: readonly T[], mapper: (item: T) => Promise<
   return Promise.all(items.map(mapper))
 }
 
-const parseMathInline = async (children: readonly MessageInlineNode[]): Promise<readonly MessageInlineNode[]> => {
-  const nextChildren: MessageInlineNode[] = []
-  for (const child of children) {
-    if (child.type === 'math-inline') {
-      const dom = await ChatMathWorker.getMathInlineDom(child)
-      nextChildren.push({
-        dom,
-        type: 'math-inline-dom',
-      })
-      continue
+const parseMathInlineNode = async (child: MessageInlineNode): Promise<MessageInlineNode> => {
+  if (child.type === 'math-inline') {
+    const dom = await ChatMathWorker.getMathInlineDom(child)
+    return {
+      dom,
+      type: 'math-inline-dom',
     }
-    if (child.type === 'bold') {
-      nextChildren.push({
-        ...child,
-        children: await parseMathInline(child.children),
-      })
-      continue
-    }
-    if (child.type === 'italic') {
-      nextChildren.push({
-        ...child,
-        children: await parseMathInline(child.children),
-      })
-      continue
-    }
-    if (child.type === 'strikethrough') {
-      nextChildren.push({
-        ...child,
-        children: await parseMathInline(child.children),
-      })
-      continue
-    }
-    nextChildren.push(child)
   }
-  return nextChildren
+  if (child.type === 'bold' || child.type === 'italic' || child.type === 'strikethrough') {
+    return {
+      ...child,
+      children: await parseMathInline(child.children),
+    }
+  }
+  return child
+}
+
+const parseMathInline = async (children: readonly MessageInlineNode[]): Promise<readonly MessageInlineNode[]> => {
+  return mapAsync(children, parseMathInlineNode)
 }
 
 const parseMathListItem = async (item: MessageListItemNode): Promise<MessageListItemNode> => {

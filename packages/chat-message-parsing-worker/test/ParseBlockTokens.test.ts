@@ -14,7 +14,7 @@ const listItem = (text: string, index?: number): { children: readonly [{ text: s
 })
 
 test('parseBlockTokens should return empty text node for empty input', () => {
-  expect(parseBlockTokens([])).toEqual([textNode('')])
+  expect(parseBlockTokens([])).toStrictEqual([textNode('')])
 })
 
 test('parseBlockTokens should merge paragraph lines and split on blank line', () => {
@@ -25,7 +25,7 @@ test('parseBlockTokens should merge paragraph lines and split on blank line', ()
     { text: 'third line', type: 'paragraph-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([textNode('first line\nsecond line'), textNode('third line')])
+  expect(parseBlockTokens(tokens)).toStrictEqual([textNode('first line\nsecond line'), textNode('third line')])
 })
 
 test('parseBlockTokens should parse code block with language', () => {
@@ -35,7 +35,7 @@ test('parseBlockTokens should parse code block with language', () => {
     { text: 'after', type: 'paragraph-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     textNode('before'),
     {
       codeTokens: [
@@ -54,7 +54,7 @@ test('parseBlockTokens should parse code block with language', () => {
 test('parseBlockTokens should parse code block without language', () => {
   const tokens: readonly BlockToken[] = [{ text: 'echo ok', type: 'code-block' }]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     {
       codeTokens: [{ className: '', text: 'echo ok' }],
       text: 'echo ok',
@@ -66,19 +66,19 @@ test('parseBlockTokens should parse code block without language', () => {
 test('parseBlockTokens should parse math block', () => {
   const tokens: readonly BlockToken[] = [{ text: 'x + y = z', type: 'math-block' }]
 
-  expect(parseBlockTokens(tokens)).toEqual([{ text: 'x + y = z', type: 'math-block' }])
+  expect(parseBlockTokens(tokens)).toStrictEqual([{ text: 'x + y = z', type: 'math-block' }])
 })
 
 test('parseBlockTokens should parse thematic break', () => {
   const tokens: readonly BlockToken[] = [{ type: 'thematic-break' }]
 
-  expect(parseBlockTokens(tokens)).toEqual([{ type: 'thematic-break' }])
+  expect(parseBlockTokens(tokens)).toStrictEqual([{ type: 'thematic-break' }])
 })
 
 test('parseBlockTokens should parse heading line', () => {
   const tokens: readonly BlockToken[] = [{ level: 2, text: 'Heading', type: 'heading-line' }]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     {
       children: [{ text: 'Heading', type: 'text' }],
       level: 2,
@@ -96,7 +96,7 @@ test('parseBlockTokens should parse blockquote and recurse into nested blocks', 
     { text: '| c | d |', type: 'blockquote-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     {
       children: [
         textNode('quoted'),
@@ -135,7 +135,7 @@ test('parseBlockTokens should parse table with matching separator and filter mis
     { cells: ['r3', 'r4'], line: '| r3 | r4 |', type: 'table-row-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     {
       headers: [
         { children: [{ text: 'h1', type: 'text' }], type: 'table-cell' },
@@ -168,7 +168,7 @@ test('parseBlockTokens should treat table-looking lines as paragraph when separa
     { cells: ['--', '---'], line: '| -- | --- |', type: 'table-row-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([textNode('| h1 | h2 |\n| -- | --- |')])
+  expect(parseBlockTokens(tokens)).toStrictEqual([textNode('| h1 | h2 |\n| -- | --- |')])
 })
 
 test('parseBlockTokens should parse ordered list items', () => {
@@ -177,7 +177,7 @@ test('parseBlockTokens should parse ordered list items', () => {
     { indentation: 0, text: 'two', type: 'ordered-list-item-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     {
       items: [listItem('one', 1), listItem('two', 2)],
       type: 'ordered-list',
@@ -191,7 +191,7 @@ test('parseBlockTokens should parse unordered list items', () => {
     { indentation: 0, text: 'two', type: 'unordered-list-item-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     {
       items: [
         { children: [{ text: 'one', type: 'text' }], type: 'list-item' },
@@ -208,7 +208,7 @@ test('parseBlockTokens should flush list when switching ordered to unordered', (
     { indentation: 0, text: 'two', type: 'unordered-list-item-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     {
       items: [listItem('one', 1)],
       type: 'ordered-list',
@@ -227,7 +227,7 @@ test('parseBlockTokens should nest ordered list item by indentation path', () =>
     { indentation: 0, text: 'sibling', type: 'ordered-list-item-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     {
       items: [
         {
@@ -254,7 +254,7 @@ test('parseBlockTokens should nest unordered list item under ordered parent by i
     { indentation: 2, text: 'child bullet', type: 'unordered-list-item-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     {
       items: [
         {
@@ -276,7 +276,7 @@ test('parseBlockTokens should fall back to top-level item when nested ordered pa
     { indentation: 1, text: 'no parent with lower indent', type: 'ordered-list-item-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     {
       items: [listItem('starts indented', 1), listItem('no parent with lower indent', 2)],
       type: 'ordered-list',
@@ -291,7 +291,7 @@ test('parseBlockTokens should flush list before heading and continue paragraph a
     { text: 'after heading', type: 'paragraph-line' },
   ]
 
-  expect(parseBlockTokens(tokens)).toEqual([
+  expect(parseBlockTokens(tokens)).toStrictEqual([
     {
       items: [{ children: [{ text: 'item', type: 'text' }], type: 'list-item' }],
       type: 'unordered-list',

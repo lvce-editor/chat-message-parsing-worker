@@ -13,7 +13,7 @@ const orderedListItem = (text: string, index: number): { children: readonly [{ t
 })
 
 test('parseMessageContents should parse each message independently', (): void => {
-  expect(parseMessageContents(['hello', '1. first\n2. second'])).toEqual([
+  expect(parseMessageContents(['hello', '1. first\n2. second'])).toStrictEqual([
     [
       {
         children: [
@@ -35,5 +35,5 @@ test('parseMessageContents should parse each message independently', (): void =>
 })
 
 test('parseMessageContents should return an empty array for no messages', (): void => {
-  expect(parseMessageContents([])).toEqual([])
+  expect(parseMessageContents([])).toStrictEqual([])
 })
